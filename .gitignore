@@ -1,0 +1,20 @@
+# Python virtual environment
+venv/
+/venv/
+__pycache__/
+
+# All CSV datasets
+*.csv
+
+# All Pickle models
+*.pkl
+
+# Text files
+*.txt
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

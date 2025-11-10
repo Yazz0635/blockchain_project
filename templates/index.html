@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereum Security Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#121212',
+                        'brand-surface': '#1E1E1E',
+                        'brand-primary': '#BB86FC',
+                        'brand-secondary': '#03DAC6',
+                        'brand-text': '#E0E0E0',
+                        'brand-subtle': '#B0B0B0',
+                        'brand-error': '#CF6679',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased">
+
+    <div class="flex h-screen">
+        <aside class="w-64 bg-brand-surface p-6 flex flex-col">
+            <h1 class="text-2xl font-bold text-brand-primary mb-10">ETH Monitor</h1>
+            <nav class="flex flex-col space-y-4">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="model-details">Model Details</a>
+                <a href="#" class="nav-link" data-page="live-canvas">Live Canvas</a>
+                <a href="#" class="nav-link" data-page="about">About Project</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-8 overflow-y-auto">
+            
+            <section id="dashboard" class="page active">
+                <h2 class="text-3xl font-semibold text-brand-secondary mb-6">Live Dashboard</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-brand-surface p-5 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-secondary/20">
+                        <h3 class="text-brand-subtle text-sm">Status</h3>
+                        <p id="status" class="text-2xl font-bold text-red-500 animate-pulse">Connecting...</p>
+                    </div>
+                    <div class="bg-brand-surface p-5 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-secondary/20">
+                        <h3 class="text-brand-subtle text-sm">Latest Block</h3>
+                        <p id="latest-block" class="text-2xl font-bold">#---</p>
+                    </div>
+                    <div class="bg-brand-surface p-5 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-secondary/20">
+                        <h3 class="text-brand-subtle text-sm">Transactions Scanned</h3>
+                        <p id="tx-scanned" class="text-2xl font-bold">0</p>
+                    </div>
+                    <div class="bg-brand-surface p-5 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-secondary/20">
+                        <h3 class="text-brand-subtle text-sm">High-Confidence Alerts</h3>
+                        <p id="alerts-count" class="text-2xl font-bold text-brand-error">0</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-brand-surface p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4">High-Confidence Alerts</h3>
+                        <div id="alerts-log-container" class="h-96 overflow-y-auto">
+                            <table class="w-full text-left">
+                                <thead class="sticky top-0 bg-brand-surface">
+                                    <tr>
+                                        <th class="p-2">Transaction Hash</th>
+                                        <th class="p-2">Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="alerts-log">
+                                    <tr id="empty-alert-row">
+                                        <td colspan="2" class="p-8 text-center text-brand-subtle">
+                                            No high-confidence alerts detected. System is monitoring.
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-brand-surface p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4">Flagged Wallets</h3>
+                        <div id="flagged-wallets-container" class="h-96 overflow-y-auto">
+                            <ul id="flagged-wallets" class="space-y-2">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="model-details" class="page hidden">
+                <h2 class="text-3xl font-semibold text-brand-secondary mb-6">Model Performance</h2>
+                <div class="bg-brand-surface p-8 rounded-lg">
+                    <p class="text-lg text-brand-subtle mb-6">The system is powered by a custom-trained XGBoost model. After encountering issues with data leakage, the model was retrained on realistic features (`value_ether`, `fee_ether`) to provide an honest measure of performance. The final evaluation metrics on the test dataset are as follows:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
+                        <div class="bg-gray-800 p-5 rounded-lg">
+                            <h3 class="text-brand-secondary text-lg">Accuracy</h3>
+                            <p class="text-4xl font-bold">99%</p>
+                        </div>
+                        <div class="bg-gray-800 p-5 rounded-lg">
+                            <h3 class="text-brand-secondary text-lg">Illicit Precision</h3>
+                            <p class="text-4xl font-bold">99%</p>
+                        </div>
+                        <div class="bg-gray-800 p-5 rounded-lg">
+                            <h3 class="text-brand-secondary text-lg">Illicit Recall</h3>
+                            <p class="text-4xl font-bold">99%</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-4">Classification Report</h3>
+                    <pre class="bg-gray-900 p-4 rounded-md text-sm whitespace-pre-wrap">
+  Classification Report:
+                      precision    recall  f1-score   support
+
+     Licit (Class 0)       0.99      0.99      0.99      1682
+   Illicit (Class 1)       0.99      0.99      0.99       310
+
+            accuracy                           0.99      1992
+           macro avg       0.99      0.99      0.99      1992
+        weighted avg       0.99      0.99      0.99      1992
+                    </pre>
+                </div>
+            </section>
+
+            <section id="live-canvas" class="page hidden">
+                 <h2 class="text-3xl font-semibold text-brand-secondary mb-6">Live Transaction Visualizer</h2>
+                 <div class="bg-brand-surface rounded-lg h-[600px] w-full">
+                     <canvas id="txCanvas" class="w-full h-full"></canvas>
+                 </div>
+            </section>
+
+             <section id="about" class="page hidden">
+                <h2 class="text-3xl font-semibold text-brand-secondary mb-6">About The Project</h2>
+                <div class="bg-brand-surface p-8 rounded-lg space-y-4 text-lg text-brand-subtle">
+                    <p>This project is an end-to-end machine learning application designed to detect potentially illicit transactions on the Ethereum blockchain in real-time. It began with the concepts outlined in the research paper "Machine Learning in Money Laundering Detection Over Blockchain Technology".</p>
+                    <p>The initial phase involved training a model on the Elliptic dataset. However, it was quickly determined that this model, trained on Bitcoin data, was not applicable to live Ethereum transactions. This led to a significant pivot towards custom data engineering.</p>
+                    <p>A targeted data collection pipeline was built to gather thousands of confirmed illicit transactions from public databases and a large, diverse sample of licit transactions from the live network. After overcoming challenges with data imbalance and data leakage (a 100% accuracy score caused by using block numbers as a feature), a final, realistic model was trained.</p>
+                    <p>This web application serves as the final user interface, featuring a live dashboard that uses the trained model (via a backend server) to classify transactions and alert on high-confidence threats.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
